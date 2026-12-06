@@ -20,7 +20,7 @@ will confidently make up numbers. This project shows a more careful pattern:
 - **Know when to stop.** Overstays, bans and legal issues go to a human via a handoff tool.
 - **Measured, not just demoed.** Offline retrieval evals run in CI; end-to-end agent evals run against the real API.
 
-## Demo
+## Example session
 
 ```
 you> I'm a 31 year old developer working remotely for a US company, 700k THB saved.
@@ -35,7 +35,7 @@ up to 180 days per entry, extendable once by 180 days. Government fees are about
 11,900 THB for the first year...
 ```
 
-The web UI shows the agent's steps, the retrieved sources and any handoff ticket under each answer.
+(Illustrative output; real replies vary.) The web UI shows the agent's steps, the retrieved sources and any handoff ticket under each answer.
 
 ## Features
 
