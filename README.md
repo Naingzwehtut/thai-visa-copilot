@@ -7,7 +7,7 @@ checklists and fee estimates, and hands high-risk cases to a human specialist.
 Built with Claude (tool use plus adaptive thinking), FastAPI, and a small BM25
 retrieval layer. It has 71 tests and two eval suites.
 
-![CI](https://github.com/OWNER/thai-visa-copilot/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Naingzwehtut/thai-visa-copilot/actions/workflows/ci.yml/badge.svg)
 
 ## Why
 
