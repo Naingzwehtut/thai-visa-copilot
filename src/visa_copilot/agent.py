@@ -79,7 +79,9 @@ class VisaCopilot:
         return self.client.beta.messages.create(
             model=self.settings.model,
             max_tokens=self.settings.max_tokens,
-            system=[{"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}],
+            system=[
+                {"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}
+            ],
             tools=self._tools,
             messages=messages,
             thinking={"type": "adaptive"},

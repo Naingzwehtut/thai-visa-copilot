@@ -35,7 +35,9 @@ def test_visas_endpoint(client_and_fake):
 
 def test_eligibility_endpoint(client_and_fake):
     client, _ = client_and_fake
-    r = client.post("/api/eligibility", json={"purpose": "retirement", "age": 60, "savings_thb": 9e5})
+    r = client.post(
+        "/api/eligibility", json={"purpose": "retirement", "age": 60, "savings_thb": 9e5}
+    )
     assert r.status_code == 200
     assert r.json()["matches"][0]["visa_id"] == "retirement"
 
@@ -58,7 +60,9 @@ def test_chat_session_keeps_history(client_and_fake):
     client, fake = client_and_fake
     first = client.post("/api/chat", json={"message": "hi"}).json()
     client.post("/api/chat", json={"message": "and then?", "session_id": first["session_id"]})
-    assert len(fake.calls[-1]["messages"]) == 5  # user, assistant(tool), tool result, assistant, user
+    assert (
+        len(fake.calls[-1]["messages"]) == 5
+    )  # user, assistant(tool), tool result, assistant, user
 
 
 def test_chat_validates_message(client_and_fake):

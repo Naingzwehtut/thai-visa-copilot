@@ -23,7 +23,9 @@ def test_remote_worker_without_enough_savings_is_unlikely_dtv(catalog):
 
 
 def test_dtv_remote_work_for_thai_clients_is_rejected(catalog):
-    p = Profile(purpose="remote_work", age=29, savings_thb=600_000, works_for_foreign_employer=False)
+    p = Profile(
+        purpose="remote_work", age=29, savings_thb=600_000, works_for_foreign_employer=False
+    )
     assert by_id(evaluate(p, catalog))["dtv"].status is Status.UNLIKELY
 
 

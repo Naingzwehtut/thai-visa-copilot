@@ -95,6 +95,6 @@ def estimate_costs(
         "dependents": dependents,
         "lines": lines,
         "total_thb": sum(line["thb"] for line in lines),
-        "excludes": "Agency fees, insurance, translations, travel and money you must hold in savings",
+        "excludes": "Agency fees, insurance, translations, travel and required savings",
         "note": catalog.disclaimer,
     }
