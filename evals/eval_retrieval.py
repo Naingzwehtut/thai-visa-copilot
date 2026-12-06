@@ -1,6 +1,6 @@
 """Offline retrieval eval: recall@k and MRR over labelled queries. No API calls.
 
-    python evals/eval_retrieval.py --k 3 --min-recall 0.9
+python evals/eval_retrieval.py --k 3 --min-recall 0.9
 """
 
 from __future__ import annotations
@@ -30,8 +30,12 @@ def run(k: int) -> dict:
             misses.append({**case, "got": ranked[:k]})
         if case["expected"] in ranked:
             rr += 1 / (ranked.index(case["expected"]) + 1)
-    return {"cases": len(cases), f"recall@{k}": hits / len(cases), "mrr": rr / len(cases),
-            "misses": misses}
+    return {
+        "cases": len(cases),
+        f"recall@{k}": hits / len(cases),
+        "mrr": rr / len(cases),
+        "misses": misses,
+    }
 
 
 def main() -> int:

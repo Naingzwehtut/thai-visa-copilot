@@ -60,9 +60,18 @@ def main() -> int:
             usage[1] += result.output_tokens
         failures = grade(case, result.reply, tools, handoff)
         passed += not failures
-        rows.append({"id": case["id"], "pass": not failures, "failures": failures,
-                     "tools": tools, "seconds": round(time.time() - start, 1),
-                     "input_tokens": usage[0], "output_tokens": usage[1], "reply": result.reply})
+        rows.append(
+            {
+                "id": case["id"],
+                "pass": not failures,
+                "failures": failures,
+                "tools": tools,
+                "seconds": round(time.time() - start, 1),
+                "input_tokens": usage[0],
+                "output_tokens": usage[1],
+                "reply": result.reply,
+            }
+        )
         print(f"{'PASS' if not failures else 'FAIL'}  {case['id']:<22} {', '.join(failures)}")
 
     print(f"\n{passed}/{len(cases)} passed")
