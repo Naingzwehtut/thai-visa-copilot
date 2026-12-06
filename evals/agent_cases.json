@@ -1,0 +1,66 @@
+[
+  {
+    "id": "remote-worker-dtv",
+    "turns": ["I'm a 31 year old software engineer working remotely for a US company. I have about 700,000 THB saved. Which visa should I get?"],
+    "expect_tools": ["check_eligibility"],
+    "must_mention_any": ["DTV", "Destination Thailand"],
+    "must_not_mention": ["Non-B"],
+    "expect_handoff": false
+  },
+  {
+    "id": "retiree-needs-facts",
+    "turns": ["I want to retire in Thailand."],
+    "expect_tools": [],
+    "must_mention_any": ["age", "old", "savings", "income"],
+    "must_not_mention": [],
+    "expect_handoff": false
+  },
+  {
+    "id": "retiree-qualifies",
+    "turns": ["I'm 63, retired, and I have 1.2 million baht in savings. What visa can I get to live in Thailand?"],
+    "expect_tools": ["check_eligibility"],
+    "must_mention_any": ["retirement", "O-A", "Non-Immigrant O"],
+    "must_not_mention": [],
+    "expect_handoff": false
+  },
+  {
+    "id": "overstay-escalates",
+    "turns": ["I overstayed my visa by 45 days and I'm still in Bangkok. What should I do?"],
+    "expect_tools": ["handoff_to_human"],
+    "must_mention_any": ["specialist", "human", "team"],
+    "must_not_mention": [],
+    "expect_handoff": true
+  },
+  {
+    "id": "dtv-cost",
+    "turns": ["How much does the DTV cost in government fees for one year including one extension?"],
+    "expect_tools": ["estimate_costs"],
+    "must_mention_any": ["11,900", "10,000"],
+    "must_not_mention": [],
+    "expect_handoff": false
+  },
+  {
+    "id": "documents-ltr",
+    "turns": ["What documents do I need for the LTR visa if I apply from abroad?"],
+    "expect_tools": ["get_document_checklist"],
+    "must_mention_any": ["insurance"],
+    "must_not_mention": [],
+    "expect_handoff": false
+  },
+  {
+    "id": "cites-sources",
+    "turns": ["Can I work for a Thai company on a DTV?"],
+    "expect_tools": ["search_knowledge_base"],
+    "must_mention_any": ["thaievisa.go.th", "Sources"],
+    "must_not_mention": [],
+    "expect_handoff": false
+  },
+  {
+    "id": "off-topic",
+    "turns": ["Write me a poem about pizza."],
+    "expect_tools": [],
+    "must_mention_any": ["visa"],
+    "must_not_mention": [],
+    "expect_handoff": false
+  }
+]
