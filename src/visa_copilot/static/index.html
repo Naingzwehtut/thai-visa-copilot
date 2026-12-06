@@ -1,3 +1,41 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Thai Visa Copilot</title></head>
-<body><h1>Thai Visa Copilot</h1><p>API is running. See <a href="/docs">/docs</a>.</p></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thai Visa Copilot</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Thai Visa Copilot</h1>
+    <p class="tagline">Find the right Thai visa. Answers cite official sources; complex cases go to a human.</p>
+  </header>
+
+  <main>
+    <section class="chat" aria-label="Chat">
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="msg bot">
+          Hi! Tell me why you want to come to Thailand (remote work, retirement, study,
+          a job, marriage, or a long holiday) and I'll help you find the right visa.
+        </div>
+      </div>
+      <div class="suggestions" id="suggestions">
+        <button type="button">I'm a remote developer with 600k THB savings</button>
+        <button type="button">I'm 58 and want to retire in Chiang Mai</button>
+        <button type="button">I overstayed my visa by 20 days, what now?</button>
+      </div>
+      <form id="chat-form" class="composer">
+        <input id="input" autocomplete="off" placeholder="Ask about Thai visas..." maxlength="4000" required>
+        <button type="submit" id="send">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    For planning only, not legal advice. Thai visa rules change often: confirm with the official source before applying.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
