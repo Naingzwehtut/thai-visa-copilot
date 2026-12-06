@@ -84,3 +84,14 @@ def test_session_store_evicts_oldest():
     assert len(store) == 2
     new_id, _ = store.get_or_create(a)
     assert new_id != a
+
+
+def test_chat_without_credentials_returns_503(kb, catalog):
+    class NoCredsClient(FakeClient):
+        def _create(self, **kwargs):
+            raise TypeError('"Could not resolve authentication method. Expected one of api_key"')
+
+    agent = VisaCopilot(client=NoCredsClient([]), settings=Settings(), kb=kb, catalog=catalog)
+    r = TestClient(create_app(agent=agent)).post("/api/chat", json={"message": "hi"})
+    assert r.status_code == 503
+    assert "not configured" in r.json()["detail"]

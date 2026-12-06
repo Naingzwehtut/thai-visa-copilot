@@ -25,6 +25,12 @@ REFUSAL_REPLY = (
     "Sorry, I can't help with that request. I can help you find a Thai visa, check "
     "requirements, or connect you with a human specialist."
 )
+
+
+class MissingCredentialsError(RuntimeError):
+    """No Claude credentials were found (no API key, token or `ant auth login` profile)."""
+
+
 TURN_LIMIT_REPLY = (
     "I couldn't finish working that out. Could you rephrase, or share a bit more "
     "about your situation?"
@@ -76,6 +82,15 @@ class VisaCopilot:
         self._tools = self.toolbox.definitions()
 
     def _call_model(self, messages: list[Any]) -> Any:
+        try:
+            return self._create(messages)
+        except TypeError as e:
+            # The SDK raises TypeError when it cannot find any credentials.
+            if "authentication" in str(e).lower():
+                raise MissingCredentialsError(str(e)) from e
+            raise
+
+    def _create(self, messages: list[Any]) -> Any:
         return self.client.beta.messages.create(
             model=self.settings.model,
             max_tokens=self.settings.max_tokens,

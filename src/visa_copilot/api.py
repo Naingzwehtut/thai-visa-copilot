@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import __version__
-from .agent import Conversation, VisaCopilot
+from .agent import Conversation, MissingCredentialsError, VisaCopilot
 from .catalog import get_catalog
 from .config import Settings
 from .eligibility import Profile, evaluate
@@ -102,7 +102,7 @@ def create_app(agent: VisaCopilot | None = None, settings: Settings | None = Non
         session_id, convo = sessions.get_or_create(req.session_id)
         try:
             result = get_agent().respond(convo, req.message)
-        except anthropic.AuthenticationError as e:
+        except (MissingCredentialsError, anthropic.AuthenticationError) as e:
             raise HTTPException(503, "The AI service is not configured on this server.") from e
         except anthropic.RateLimitError as e:
             raise HTTPException(429, "Too many requests right now. Please try again.") from e

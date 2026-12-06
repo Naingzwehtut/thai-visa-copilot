@@ -6,7 +6,7 @@ import sys
 
 import anthropic
 
-from .agent import Conversation, VisaCopilot
+from .agent import Conversation, MissingCredentialsError, VisaCopilot
 
 
 def main() -> int:
@@ -29,7 +29,7 @@ def main() -> int:
             continue
         try:
             result = agent.respond(convo, question)
-        except anthropic.AuthenticationError:
+        except (MissingCredentialsError, anthropic.AuthenticationError):
             print("No Claude credentials found. Run `ant auth login` or set ANTHROPIC_API_KEY.")
             return 1
         except anthropic.APIError as e:
