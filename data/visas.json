@@ -1,0 +1,175 @@
+{
+  "last_reviewed": "2026-12",
+  "disclaimer": "Indicative figures for planning only. Thai visa rules, fees and thresholds change often and vary by embassy. Always confirm with the official source before applying.",
+  "visas": [
+    {
+      "id": "visa_exemption",
+      "name": "Visa Exemption (visa-free entry)",
+      "purposes": ["tourism"],
+      "summary": "Visa-free entry for eligible nationalities for short tourist or business-meeting visits.",
+      "stay": "Up to 60 days per entry for eligible nationalities (2024 policy); may be extended once by 30 days at immigration. The government has discussed shortening this, so check current rules.",
+      "validity_years": 0,
+      "fee_thb": 0,
+      "extension_fee_thb": 1900,
+      "documents": [
+        "Passport valid for at least 6 months",
+        "Onward or return ticket within the permitted stay",
+        "Proof of accommodation",
+        "Thailand Digital Arrival Card (TDAC) submitted before arrival",
+        "Proof of funds may be requested at the border"
+      ],
+      "source": "https://www.thaievisa.go.th"
+    },
+    {
+      "id": "tourist_visa",
+      "name": "Tourist Visa (TR)",
+      "purposes": ["tourism"],
+      "summary": "Single-entry tourist visa for nationalities that are not visa-exempt or need a longer first stay.",
+      "stay": "60 days per entry, extendable by 30 days at immigration.",
+      "validity_years": 0.25,
+      "fee_thb": 1000,
+      "extension_fee_thb": 1900,
+      "documents": [
+        "Passport valid for at least 6 months",
+        "Recent passport photo",
+        "Return or onward ticket",
+        "Proof of accommodation",
+        "Recent bank statement showing sufficient funds"
+      ],
+      "source": "https://www.thaievisa.go.th"
+    },
+    {
+      "id": "dtv",
+      "name": "Destination Thailand Visa (DTV)",
+      "purposes": ["remote_work", "soft_power", "long_stay"],
+      "summary": "Five-year multiple-entry visa for remote workers, freelancers and people joining 'soft power' activities such as Muay Thai, Thai cooking or medical treatment.",
+      "stay": "Up to 180 days per entry, extendable once per entry by 180 days.",
+      "validity_years": 5,
+      "fee_thb": 10000,
+      "extension_fee_thb": 1900,
+      "min_age": 20,
+      "min_savings_thb": 500000,
+      "documents": [
+        "Passport valid for at least 6 months",
+        "Recent passport photo",
+        "Bank statement showing at least 500,000 THB (or equivalent) for the last 3 months",
+        "Remote work: employment contract or proof of freelance work with clients outside Thailand",
+        "Soft power: enrolment or confirmation letter from a Thai school, gym or clinic",
+        "Proof of current residence in the country where you apply"
+      ],
+      "source": "https://www.thaievisa.go.th"
+    },
+    {
+      "id": "ltr",
+      "name": "Long-Term Resident Visa (LTR)",
+      "purposes": ["remote_work", "retirement", "investment", "employment", "long_stay"],
+      "summary": "Ten-year visa (5 + 5 years) for wealthy global citizens, wealthy pensioners, work-from-Thailand professionals and highly skilled professionals. Run by the Board of Investment (BOI).",
+      "stay": "Up to 10 years; 1-year address reporting instead of 90-day reporting.",
+      "validity_years": 10,
+      "fee_thb": 50000,
+      "min_annual_income_usd": 80000,
+      "documents": [
+        "Passport valid for at least 6 months",
+        "Proof of personal income (usually at least USD 80,000 a year for the last 2 years)",
+        "Health insurance with at least USD 50,000 coverage, or proof of equivalent funds",
+        "Category documents: employer details, pension statements or proof of assets and investment",
+        "BOI qualification letter (issued after online application)"
+      ],
+      "source": "https://ltr.boi.go.th"
+    },
+    {
+      "id": "retirement",
+      "name": "Retirement Visa (Non-Immigrant O / O-A)",
+      "purposes": ["retirement"],
+      "summary": "One-year renewable visa for people aged 50 or over who meet a financial requirement.",
+      "stay": "1 year, renewable each year at immigration.",
+      "validity_years": 1,
+      "fee_thb": 5000,
+      "extension_fee_thb": 1900,
+      "min_age": 50,
+      "min_savings_thb": 800000,
+      "min_monthly_income_thb": 65000,
+      "documents": [
+        "Passport valid for at least 18 months",
+        "Bank statement showing 800,000 THB, or proof of 65,000 THB monthly income, or a combination",
+        "Health insurance (required for O-A)",
+        "Criminal record check (O-A, applied from abroad)",
+        "Medical certificate (O-A, applied from abroad)"
+      ],
+      "source": "https://www.thaievisa.go.th"
+    },
+    {
+      "id": "privilege",
+      "name": "Thailand Privilege (formerly Thailand Elite)",
+      "purposes": ["long_stay", "retirement", "investment"],
+      "summary": "Paid membership that comes with a 5 to 20 year privilege-entry visa. No age, income or work requirement.",
+      "stay": "Multiple entries for the length of the membership, with stays of up to 5 years per entry.",
+      "validity_years": 5,
+      "fee_thb": 900000,
+      "packages_thb": {"Gold (5 years)": 900000, "Platinum (10 years)": 1500000, "Diamond (15 years)": 2500000, "Reserve (20 years)": 5000000},
+      "documents": [
+        "Passport",
+        "Completed membership application",
+        "Passport photo",
+        "Membership fee paid after background check approval"
+      ],
+      "source": "https://www.thailandprivilege.co.th"
+    },
+    {
+      "id": "education",
+      "name": "Education Visa (Non-Immigrant ED)",
+      "purposes": ["study"],
+      "summary": "For full-time students at accredited Thai schools, universities or language schools.",
+      "stay": "90 days, extendable at immigration while enrolled.",
+      "validity_years": 0.25,
+      "fee_thb": 2000,
+      "extension_fee_thb": 1900,
+      "documents": [
+        "Passport valid for at least 6 months",
+        "Acceptance letter from an accredited Thai institution",
+        "Institution license and registration documents",
+        "Proof of tuition payment",
+        "Proof of funds"
+      ],
+      "source": "https://www.thaievisa.go.th"
+    },
+    {
+      "id": "business",
+      "name": "Business / Work Visa (Non-Immigrant B)",
+      "purposes": ["employment"],
+      "summary": "For people employed by a Thai company. Must be paired with a work permit.",
+      "stay": "90 days, then a 1-year extension tied to employment.",
+      "validity_years": 0.25,
+      "fee_thb": 2000,
+      "extension_fee_thb": 1900,
+      "documents": [
+        "Passport valid for at least 6 months",
+        "Employment contract or job offer from a Thai employer",
+        "Company registration, VAT and shareholder documents from the employer",
+        "Educational certificates and CV",
+        "Work permit application (WP3 pre-approval where required)"
+      ],
+      "source": "https://www.thaievisa.go.th"
+    },
+    {
+      "id": "marriage",
+      "name": "Marriage Visa (Non-Immigrant O, Thai spouse)",
+      "purposes": ["marriage"],
+      "summary": "For foreigners legally married to a Thai citizen.",
+      "stay": "90 days, then a 1-year renewable extension based on marriage.",
+      "validity_years": 0.25,
+      "fee_thb": 2000,
+      "extension_fee_thb": 1900,
+      "min_savings_thb": 400000,
+      "min_monthly_income_thb": 40000,
+      "documents": [
+        "Passport valid for at least 6 months",
+        "Thai marriage certificate (Kor Ror 3 / Kor Ror 2)",
+        "Spouse's Thai ID card and house registration",
+        "Bank statement showing 400,000 THB, or proof of 40,000 THB monthly income",
+        "Photos of the couple together"
+      ],
+      "source": "https://www.thaievisa.go.th"
+    }
+  ]
+}
