@@ -5,7 +5,7 @@ checks eligibility with explicit rules, cites official sources, builds document
 checklists and fee estimates, and hands high-risk cases to a human specialist.
 
 Built with Claude (tool use plus adaptive thinking), FastAPI, and a small BM25
-retrieval layer. It has 70 tests and two eval suites.
+retrieval layer. It has 71 tests and two eval suites.
 
 ![CI](https://github.com/OWNER/thai-visa-copilot/actions/workflows/ci.yml/badge.svg)
 
@@ -71,7 +71,7 @@ docker run -p 8000:8000 -e ANTHROPIC_API_KEY thai-visa-copilot
 ## Testing and evals
 
 ```bash
-pytest -q                                   # 70 tests, no network
+pytest -q                                   # 71 tests, no network
 python evals/eval_retrieval.py --k 3        # recall@3 = 1.00, MRR = 0.94
 python evals/eval_agent.py                  # 8 end-to-end cases against the real API (costs money)
 ```
